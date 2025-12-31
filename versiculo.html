@@ -2,9 +2,6 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#121212">
-
   <title>Versículo do Dia</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -22,25 +19,23 @@
     .container-versiculo {
       height: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 24px;
     }
 
-    .versiculo-box {
-      max-width: 600px;
-    }
-
     .versiculo-texto {
       font-size: 18px;
       line-height: 1.8;
+      margin-bottom: 12px;
     }
 
     .versiculo-ref {
-      margin-top: 16px;
       font-size: 14px;
       color: #aaa;
+      margin-bottom: 24px;
     }
 
     nav a {
@@ -53,28 +48,40 @@
 <body>
 
 <div class="container-versiculo">
-  <div class="versiculo-box">
-    <p class="versiculo-texto">
-      “Ninguém despreze a tua mocidade; mas seja o exemplo dos fiéis, na palavra,
-      no trato, no amor, no espírito, na fé, na pureza.”
-    </p>
+  <p class="versiculo-texto" id="texto">
+    “Ninguém despreze a tua mocidade; mas seja o exemplo dos fiéis, na palavra,
+    no trato, no amor, no espírito, na fé, na pureza.”
+  </p>
 
-    <div class="versiculo-ref">
-      1 Timóteo 4:12
-    </div>
+  <div class="versiculo-ref" id="referencia">
+    1 Timóteo 4:12
   </div>
+
+  <button class="btn btn-success" onclick="compartilharWhats()">
+    Compartilhar no WhatsApp
+  </button>
 </div>
 
 <nav class="navbar navbar-dark bg-dark fixed-bottom">
   <div class="container d-flex justify-content-around">
     <a href="index.html">Bíblia</a>
+    <a href="versiculo.html">Versículo</a>
     <a href="estudos.html">Estudos</a>
-    <a href="Editarimagem.html">Edição</a>
   </div>
 </nav>
+
 <script>
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("service-worker.js");
+  function compartilharWhats() {
+    const texto = document.getElementById("texto").innerText;
+    const ref = document.getElementById("referencia").innerText;
+
+    const linkApp = "https://andyfronzakoficial.github.io/biblia-devocional/";
+
+    const mensagem = `${texto}\n\n${ref}\n\nLeia mais no app:\n${linkApp}`;
+
+    const url = "https://wa.me/?text=" + encodeURIComponent(mensagem);
+
+    window.open(url, "_blank");
   }
 </script>
 
