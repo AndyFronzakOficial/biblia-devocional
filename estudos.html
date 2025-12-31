@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Devocional</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#121212">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #121212;
+      color: #e0e0e0;
+      font-family: Georgia, serif;
+    }
+
+    .content {
+      padding: 20px;
+      padding-bottom: 80px;
+    }
+
+    .card-devocional {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+    }
+
+    .card-devocional h6 {
+      margin-bottom: 4px;
+    }
+
+    .card-devocional small {
+      color: #aaa;
+    }
+
+    .texto-devocional {
+      margin-top: 12px;
+      display: none;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    nav a {
+      color: #bbb;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="content container">
+  <h4 class="mb-3">Devocional</h4>
+
+  <!-- CARD 1 -->
+  <div class="card-devocional mb-3" onclick="toggleTexto(0)">
+    <h6>O Chamado de Abraão</h6>
+    <small>Gênesis 12</small>
+
+    <div class="texto-devocional" id="texto-0">
+      Abraão foi chamado por Deus a sair da sua terra sem saber exatamente
+      para onde iria. Esse chamado revela um princípio central da fé bíblica:
+      confiar antes de entender.
+
+      <br><br>
+
+      A história de Abraão nos ensina que a obediência precede a clareza.
+      Muitas vezes Deus não mostra o destino completo, apenas o próximo passo.
+    </div>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="card-devocional mb-3" onclick="toggleTexto(1)">
+    <h6>Davi: Um Coração Segundo Deus</h6>
+    <small>1 Samuel 16</small>
+
+    <div class="texto-devocional" id="texto-1">
+      Quando Deus escolheu Davi, Ele deixou claro que não olha para aparência,
+      mas para o coração. Davi não era o mais forte nem o mais experiente,
+      mas possuía um coração disposto.
+
+      <br><br>
+
+      Esse episódio nos lembra que Deus valoriza caráter acima de posição
+      e fidelidade acima de habilidade.
+    </div>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="card-devocional mb-3" onclick="toggleTexto(2)">
+    <h6>Jesus Acalma a Tempestade</h6>
+    <small>Marcos 4:35–41</small>
+
+    <div class="texto-devocional" id="texto-2">
+      Mesmo com Jesus no barco, os discípulos enfrentaram a tempestade.
+      Isso mostra que seguir a Cristo não elimina dificuldades, mas garante
+      presença no meio delas.
+
+      <br><br>
+
+      A pergunta de Jesus — “Por que sois tão tímidos?” — revela que o medo
+      surge quando esquecemos quem está conosco.
+    </div>
+  </div>
+
+</div>
+
+<nav class="navbar navbar-dark bg-dark fixed-bottom">
+  <div class="container d-flex justify-content-around">
+    <a href="index.html">Bíblia</a>
+    <a href="versiculo.html">Versículo</a>
+    <a href="Editarimagem.html">Edição</a>
+  </div>
+</nav>
+
+<script>
+  function toggleTexto(id) {
+    const el = document.getElementById("texto-" + id);
+    el.style.display = el.style.display === "block" ? "none" : "block";
+  }
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+
+</body>
+</html>

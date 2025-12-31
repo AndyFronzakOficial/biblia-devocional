@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Editar imagem</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#121212">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #121212;
+      color: #e0e0e0;
+      font-family: Georgia, serif;
+    }
+    .content {
+      padding: 20px;
+      padding-bottom: 80px;
+    }
+    .preview {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    canvas {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+    nav a {
+      color: #bbb;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="content container">
+  <h4>Escolher imagem</h4>
+
+  <input type="file" id="imagem" class="form-control mb-2" accept="image/*">
+
+  <textarea
+    id="texto"
+    class="form-control mb-3"
+    rows="4"
+    placeholder="Digite o versículo aqui..."
+  ></textarea>
+
+  <button class="btn btn-secondary w-100 mb-3" onclick="gerarImagem()">
+    Gerar imagem
+  </button>
+
+  <div class="preview mb-3">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <button class="btn btn-success w-100" onclick="salvarImagem()">
+    Salvar imagem
+  </button>
+</div>
+
+<nav class="navbar navbar-dark bg-dark fixed-bottom">
+  <div class="container d-flex justify-content-around">
+    <a href="index.html">Bíblia</a>
+    <a href="versiculo.html">Versículo</a>
+    <a href="estudos.html">Estudos</a>
+  </div>
+</nav>
+
+<script>
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  let imagemBase = null;
+
+  document.getElementById("imagem").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      imagemBase = new Image();
+      imagemBase.onload = () => {
+        canvas.width = imagemBase.width;
+        canvas.height = imagemBase.height;
+        ctx.drawImage(imagemBase, 0, 0);
+      };
+      imagemBase.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function gerarImagem() {
+    if (!imagemBase) return alert("Selecione uma imagem.");
+
+    ctx.drawImage(imagemBase, 0, 0);
+
+    const texto = document.getElementById("texto").value;
+    if (!texto) return;
+
+    ctx.fillStyle = "rgba(0,0,0,0.5)";
+    ctx.fillRect(0, canvas.height - 220, canvas.width, 220);
+
+    ctx.fillStyle = "#fff";
+    ctx.font = "28px Georgia";
+    ctx.textAlign = "center";
+
+    quebrarTexto(texto, canvas.width / 2, canvas.height - 150, canvas.width - 40, 36);
+  }
+
+  function quebrarTexto(texto, x, y, larguraMax, alturaLinha) {
+    const palavras = texto.split(" ");
+    let linha = "";
+
+    palavras.forEach((palavra, i) => {
+      const teste = linha + palavra + " ";
+      const largura = ctx.measureText(teste).width;
+
+      if (largura > larguraMax && i > 0) {
+        ctx.fillText(linha, x, y);
+        linha = palavra + " ";
+        y += alturaLinha;
+      } else {
+        linha = teste;
+      }
+    });
+
+    ctx.fillText(linha, x, y);
+  }
+
+  function salvarImagem() {
+    const link = document.createElement("a");
+    link.download = "versiculo.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("service-worker.js");
+  }
+</script>
+
+</body>
+</html>
